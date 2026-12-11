@@ -1,610 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GEN 390 Grade Calculator</title>
-
 <style>
-:root{
-  --dark-green:#004D40;
-  --teal:#40B0A6;
-  --light:#f5f7f8;
-  --border:#d6dce0;
-  --text:#222;
-}
-
-*{
-  box-sizing:border-box;
-}
-
-body{
-  margin:0;
-  padding:16px;
-  font-family:Arial, Helvetica, sans-serif;
-  background:#eef2f3;
-  color:var(--text);
-}
-
-h1{
-  text-align:center;
-  margin-bottom:10px;
-}
-
-.note{
-  background:#fff6d6;
-  border-left:5px solid #d6a300;
-  padding:12px;
-  margin-bottom:18px;
-  border-radius:8px;
-}
-
-.card{
-  background:white;
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:16px;
-  box-shadow:0 2px 8px rgba(0,0,0,.08);
-}
-
-.card h2{
-  margin-top:0;
-}
-
-label{
-  display:block;
-  font-weight:bold;
-  margin-top:10px;
-}
-
-input,
-select{
-  width:100%;
-  padding:10px;
-  border-radius:8px;
-  border:1px solid var(--border);
-  margin-top:4px;
-  font-size:16px;
-}
-
-.result-box{
-  background:#f7f9fa;
-  border-radius:10px;
-  padding:12px;
-  margin-top:10px;
-}
-
-.key{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  margin-bottom:15px;
-}
-
-.key-item{
-  padding:8px;
-  border-radius:6px;
-}
-
-.highest{
-  background:var(--dark-green);
-  color:white;
-  font-weight:bold;
-}
-
-.attainable{
-  background:var(--teal);
-  color:black;
-  font-style:italic;
-}
-
-.impossible{
-  text-decoration:line-through;
-}
-
-.table-wrapper{
-  overflow-x:auto;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:950px;
-}
-
-th,td{
-  border:1px solid #ccc;
-  padding:8px;
-  text-align:left;
-}
-
-th{
-  background:#f0f0f0;
-}
-
-.highest-row{
-  background:#004D40;
-  color:white;
-  font-weight:bold;
-}
-
-.attainable-row{
-  background:#40B0A6;
-  color:black;
-  font-style:italic;
-}
-
-.impossible-row{
-  text-decoration:line-through;
-}
-
-.small-note{
-  background:#eef7f8;
-  padding:10px;
-  border-radius:8px;
-  margin-bottom:12px;
-}
-
-@media(min-width:900px){
-  .grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;
-  }
-}
+:root{--dark:#004D40;--teal:#40B0A6;--bg:#edf3f2;--ink:#172b29;--line:#c9d8d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:18px 12px 40px}h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 14px}h2{font-size:1.25rem;margin:0 0 14px}.notice{background:#fff7dc;border-left:5px solid #a97800;padding:13px 16px;border-radius:8px;margin-bottom:18px}.grid{display:grid;gap:16px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #002b2512;min-width:0}.field{margin:0 0 15px}label{display:block;font-weight:650;margin-bottom:5px}input,select{width:100%;min-height:45px;padding:9px 11px;font:inherit;color:inherit;background:#fff;border:1px solid #8ca8a2;border-radius:8px}input:focus-visible,select:focus-visible{outline:3px solid #168b7b;outline-offset:2px}.help{font-size:.88rem;color:#415c57;margin:7px 0}.error{background:#fff0ee;color:#8c2319;border-radius:8px;padding:10px;margin-top:10px}.result{background:#eff7f5;padding:15px;border-radius:10px}.big{font-size:2.8rem;font-weight:800;color:var(--dark);line-height:1.1;margin:5px 0 12px}.metric{display:flex;justify-content:space-between;align-items:start;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}.metric span{flex:1}.metric strong{text-align:right;max-width:58%}.subhead{font-weight:750;margin:17px 0 6px}.small{font-size:.9rem}.legend{display:grid;gap:8px;margin-bottom:14px}.legend-item{padding:8px 10px;border-radius:6px}.legend-highest{background:#004D40;color:white;font-weight:700}.legend-attainable{background:#40B0A6;color:#071e1b;font-style:italic}.legend-impossible{text-decoration:line-through;border:1px solid var(--line)}.table-scroll{overflow-x:auto;border-radius:8px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:870px;font-size:.88rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}th{background:#e6efed;color:#173c35}tr:last-child td{border-bottom:0}.highest-row td{background:#004D40;color:white;font-weight:700}.attainable-row td{background:#40B0A6;color:#000;font-style:italic}.impossible-row td{text-decoration:line-through}.muted{color:#49615d}.full{grid-column:1/-1}@media(min-width:760px){main{padding:28px 22px 48px}.grid{grid-template-columns:1fr 1fr}.card{padding:22px}}
 </style>
 </head>
-
-<body>
-
+<body><main>
 <h1>GEN 390 Grade Calculator</h1>
-
-<div class="note">
-<strong>
-This calculator is intended for reference only.
-Official course grades are determined by the instructor in accordance with the course syllabus.
-</strong>
-</div>
-
+<div class="notice"><strong>This calculator is intended for reference only. Official course grades are determined by the instructor in accordance with the course syllabus.</strong></div>
 <div class="grid">
-
-<div class="card">
-<h2>Course Engagement Points</h2>
-
-<label>Total Course Engagement Points Earned</label>
-<input type="number" id="points" min="0" max="112" value="0">
-
-<label>Exit Tickets Graded (0–21)</label>
-<input type="number" id="exitTickets" min="0" max="21" value="0">
-
-<label>Reflections Graded (0–3)</label>
-<input type="number" id="reflections" min="0" max="3" value="0">
-
-<label>Check-In Reports Graded (0–4)</label>
-<input type="number" id="checkins" min="0" max="4" value="0">
-
-<div class="result-box" id="remainingPointsCard"></div>
-</div>
-
-<div class="card">
-<h2>Civic Self-Portrait</h2>
-
-<label>Civic Self-Portrait</label>
-
-<select id="selfPortrait">
-<option>Not Graded Yet</option>
-<option>Excellent</option>
-<option>Proficient</option>
-<option>Developing</option>
-<option>Needs Improvement</option>
-</select>
-</div>
-
-<div class="card">
-<h2>Bryant Civic Engagement Project</h2>
-
-<label>Group Presentation</label>
-<select id="presentation">
-<option>Not Graded Yet</option>
-<option>Satisfactory</option>
-<option>Unsatisfactory</option>
-</select>
-
-<label>Group Report</label>
-<select id="groupReport">
-<option>Not Graded Yet</option>
-<option>Excellent</option>
-<option>Proficient</option>
-<option>Developing</option>
-<option>Needs Improvement</option>
-</select>
-
-<label>Group Member Review</label>
-<select id="memberReview">
-<option>Not Graded Yet</option>
-<option>Satisfactory</option>
-<option>Unsatisfactory</option>
-</select>
-</div>
-
-<div class="card">
-<h2>Highest Grade Still Possible</h2>
-<div id="highestGradeCard"></div>
-</div>
-
-</div>
-
-<div class="card">
-<h2>Assignment Bundle Visualization</h2>
-
-<div class="small-note">
-<strong>Important:</strong>
-The table is a visualization of possible grade outcomes, not a list of grades currently earned.
-Once the calculator determines the highest grade still possible, every lower grade is considered attainable.
-Only grades above the highest possible grade are considered impossible.
-</div>
-
-<div class="key">
-
-<div class="key-item highest">
-Highest Grade Still Possible (#004D40)
-</div>
-
-<div class="key-item attainable">
-Grade Still Attainable (#40B0A6)
-</div>
-
-<div class="key-item impossible">
-Grade No Longer Attainable (Strikethrough)
-</div>
-
-</div>
-
-<div class="table-wrapper">
-
-<table>
-
-<thead>
-<tr>
-<th>Grade</th>
-<th>Course Engagement Points</th>
-<th>Civic Self-Portrait</th>
-<th>Group Presentation</th>
-<th>Group Report</th>
-<th>Group Member Review</th>
-</tr>
-</thead>
-
-<tbody id="gradeTableBody"></tbody>
-
-</table>
-</div>
-</div>
-
+<section class="card"><h2>Course Engagement Points</h2>
+<div class="field"><label for="points">Total course engagement points earned</label><input id="points" type="number" min="0" max="112" step="any" value="0" inputmode="decimal"></div>
+<div class="field"><label for="exitTickets">Exit tickets graded (0–21)</label><input id="exitTickets" type="number" min="0" max="21" step="1" value="0" inputmode="numeric"></div>
+<div class="field"><label for="reflections">Reflections graded (0–3)</label><input id="reflections" type="number" min="0" max="3" step="1" value="0" inputmode="numeric"></div>
+<div class="field"><label for="checkins">Check-in reports graded (0–4)</label><input id="checkins" type="number" min="0" max="4" step="1" value="0" inputmode="numeric"></div>
+<p class="help">Enter points earned from graded work and the number of assignments graded. Change inputs to explore hypothetical outcomes.</p>
+<div id="remainingPointsCard" class="result" aria-live="polite"></div><div id="validation" class="error" role="alert" hidden></div>
+</section>
+<section class="card"><h2>Civic Self-Portrait</h2>
+<div class="field"><label for="selfPortrait">Civic Self-Portrait rating</label><select id="selfPortrait"><option>Not Graded Yet</option><option>Excellent</option><option>Proficient</option><option>Developing</option><option>Needs Improvement</option></select></div>
+<p class="help">“Not Graded Yet” assumes Excellent remains possible. Select another rating to explore a hypothetical outcome.</p>
+</section>
+<section class="card"><h2>Bryant Civic Engagement Project</h2>
+<div class="field"><label for="presentation">Group Presentation</label><select id="presentation"><option>Not Graded Yet</option><option>Satisfactory</option><option>Unsatisfactory</option></select></div>
+<div class="field"><label for="groupReport">Group Report</label><select id="groupReport"><option>Not Graded Yet</option><option>Excellent</option><option>Proficient</option><option>Developing</option><option>Needs Improvement</option></select></div>
+<div class="field"><label for="memberReview">Group Member Review</label><select id="memberReview"><option>Not Graded Yet</option><option>Satisfactory</option><option>Unsatisfactory</option></select></div>
+<p class="help">“Not Graded Yet” assumes Excellent or Satisfactory remains possible. Completed ratings are treated as fixed unless you change them to test a hypothetical scenario.</p>
+</section>
+<section class="card"><h2>Highest Grade Still Possible</h2><div id="highestGradeCard" aria-live="polite"></div></section>
+<section class="card full"><h2>Assignment Bundle Visualization</h2>
+<p class="small"><strong>Important:</strong> This table visualizes possible grade outcomes, not grades currently earned. Once the highest possible grade is determined, every lower grade is labeled attainable; only grades above it are labeled impossible. Lower rows are planning possibilities, not guarantees of an exact final outcome.</p>
+<div class="legend" aria-label="Table color key"><div class="legend-item legend-highest">Highest grade still possible: dark green (#004D40), bold white text</div><div class="legend-item legend-attainable">Lower grades still attainable: teal (#40B0A6), italic black text</div><div class="legend-item legend-impossible">Grades no longer attainable: strikethrough</div></div>
+<div class="table-scroll" role="region" aria-label="Scrollable assignment bundle table" tabindex="0"><table><thead><tr><th scope="col">Grade</th><th scope="col">Course Engagement Points</th><th scope="col">Civic Self-Portrait</th><th scope="col">Group Presentation</th><th scope="col">Group Report</th><th scope="col">Group Member Review</th></tr></thead><tbody id="gradeTableBody"></tbody></table></div>
+</section>
+</div></main>
 <script>
-
-const grades = [
-
-{
-grade:"A",
-points:93,
-self:["Excellent"],
-presentation:["Satisfactory"],
-report:["Excellent"],
-review:["Satisfactory"]
-},
-
-{
-grade:"A-",
-points:83,
-self:["Excellent","Proficient"],
-presentation:["Satisfactory"],
-report:["Excellent","Proficient"],
-review:["Satisfactory"]
-},
-
-{
-grade:"B+",
-points:80,
-self:["Excellent","Proficient"],
-presentation:["Satisfactory"],
-report:["Excellent","Proficient"],
-review:["Satisfactory"]
-},
-
-{
-grade:"B",
-points:77,
-self:["Proficient"],
-presentation:["Satisfactory"],
-report:["Proficient"],
-review:["Satisfactory"]
-},
-
-{
-grade:"B-",
-points:75,
-self:["Proficient","Developing"],
-presentation:["Satisfactory"],
-report:["Proficient","Developing"],
-review:["Satisfactory"]
-},
-
-{
-grade:"C+",
-points:70,
-self:["Proficient","Developing"],
-presentation:["Unsatisfactory"],
-report:["Proficient","Developing"],
-review:["Unsatisfactory"]
-},
-
-{
-grade:"C",
-points:65,
-self:["Developing"],
-presentation:["Unsatisfactory"],
-report:["Developing"],
-review:["Unsatisfactory"]
-},
-
-{
-grade:"C-",
-points:61,
-self:["Developing","Needs Improvement"],
-presentation:["Unsatisfactory"],
-report:["Developing"],
-review:["Unsatisfactory"]
-},
-
-{
-grade:"D+",
-points:51,
-self:["Developing","Needs Improvement"],
-presentation:["Unsatisfactory"],
-report:["Developing","Needs Improvement"],
-review:["Unsatisfactory"]
-},
-
-{
-grade:"D",
-points:46,
-self:["Needs Improvement"],
-presentation:["Unsatisfactory"],
-report:["Needs Improvement"],
-review:["Unsatisfactory"]
-},
-
-{
-grade:"F",
-points:0,
-self:["Any"],
-presentation:["Any"],
-report:["Any"],
-review:["Any"]
-}
+'use strict';
+const grades=[
+ {grade:'A',min:93,range:'93–112',self:'Excellent',presentation:'Satisfactory',report:'Excellent',review:'Satisfactory'},
+ {grade:'A-',min:83,range:'83–<93',self:'Excellent / Proficient',presentation:'Satisfactory',report:'Excellent / Proficient',review:'Satisfactory'},
+ {grade:'B+',min:80,range:'80–<83',self:'Excellent / Proficient',presentation:'Satisfactory',report:'Excellent / Proficient',review:'Satisfactory'},
+ {grade:'B',min:77,range:'77–<80',self:'Proficient',presentation:'Satisfactory',report:'Proficient',review:'Satisfactory'},
+ {grade:'B-',min:75,range:'75–<77',self:'Proficient / Developing',presentation:'Satisfactory',report:'Proficient / Developing',review:'Satisfactory'},
+ {grade:'C+',min:70,range:'70–<75',self:'Proficient / Developing',presentation:'Unsatisfactory',report:'Proficient / Developing',review:'Unsatisfactory'},
+ {grade:'C',min:65,range:'65–<70',self:'Developing',presentation:'Unsatisfactory',report:'Developing',review:'Unsatisfactory'},
+ {grade:'C-',min:61,range:'61–<65',self:'Developing / Needs Improvement',presentation:'Unsatisfactory',report:'Developing',review:'Unsatisfactory'},
+ {grade:'D+',min:51,range:'51–<61',self:'Developing / Needs Improvement',presentation:'Unsatisfactory',report:'Developing / Needs Improvement',review:'Unsatisfactory'},
+ {grade:'D',min:46,range:'46–<51',self:'Needs Improvement',presentation:'Unsatisfactory',report:'Needs Improvement',review:'Unsatisfactory'},
+ {grade:'F',min:0,range:'<46',self:'Failed',presentation:'Failed',report:'Failed',review:'Failed'}
 ];
-
-function ratingPossible(accepted,current){
-
-if(accepted[0]==="Any"){
-return true;
+const gradeOrder=grades.map(g=>g.grade);
+const epdnSelf={'Not Graded Yet':'A','Excellent':'A','Proficient':'A-','Developing':'B-','Needs Improvement':'C-'};
+const epdnReport={'Not Graded Yet':'A','Excellent':'A','Proficient':'A-','Developing':'B-','Needs Improvement':'D+'};
+const su={'Not Graded Yet':'A','Satisfactory':'A','Unsatisfactory':'C+'};
+function metric(label,value){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;}
+function readNumber(id,max,integer){const el=document.getElementById(id),raw=el.value.trim();if(raw==='')throw Error('Please complete all four course engagement fields.');const n=Number(raw);if(!Number.isFinite(n)||n<0||n>max||(integer&&!Number.isInteger(n)))throw Error(`${el.labels[0].textContent} must be ${integer?'a whole number':'a number'} between 0 and ${max}.`);return n;}
+function pointsCeiling(n){return grades.find(g=>n>=g.min).grade;}
+function lowerCeiling(...caps){return caps.reduce((lowest,g)=>gradeOrder.indexOf(g)>gradeOrder.indexOf(lowest)?g:lowest,'A');}
+function update(){
+ const error=document.getElementById('validation'),highestCard=document.getElementById('highestGradeCard'),remainingCard=document.getElementById('remainingPointsCard'),tbody=document.getElementById('gradeTableBody');
+ let points,e,r,c;
+ try{
+  points=readNumber('points',112,false);e=readNumber('exitTickets',21,true);r=readNumber('reflections',3,true);c=readNumber('checkins',4,true);
+  const gradedMax=4*(e+r+c);
+  if(points>gradedMax+1e-9)throw Error(`Earned points (${points}) cannot exceed ${gradedMax}, the maximum from assignments marked graded. Check your counts or points.`);
+  error.hidden=true;error.textContent='';
+ }catch(ex){error.textContent=ex.message;error.hidden=false;highestCard.innerHTML='<p>Please correct the course engagement inputs to calculate a grade.</p>';remainingCard.textContent='Remaining opportunities will appear when inputs are valid.';tbody.replaceChildren();return;}
+ const eLeft=21-e,rLeft=3-r,cLeft=4-c,eMax=eLeft*4,rMax=rLeft*4,cMax=cLeft*4,remaining=eMax+rMax+cMax,maxFinal=points+remaining;
+ remainingCard.innerHTML='<strong>Remaining opportunities</strong>'+metric(`Exit tickets: ${eLeft} remaining`,`${eMax} points`)+metric(`Reflections: ${rLeft} remaining`,`${rMax} points`)+metric(`Check-in reports: ${cLeft} remaining`,`${cMax} points`)+metric('Total remaining possible',`${remaining} points`)+metric('Maximum possible final points',`${maxFinal} points`);
+ const self=document.getElementById('selfPortrait').value,presentation=document.getElementById('presentation').value,report=document.getElementById('groupReport').value,review=document.getElementById('memberReview').value;
+ const projectCeiling=lowerCeiling(su[presentation],epdnReport[report],su[review]);
+ const highest=lowerCeiling(pointsCeiling(maxFinal),epdnSelf[self],projectCeiling);
+ const idx=gradeOrder.indexOf(highest),g=grades[idx],needed=Math.max(0,g.min-points);
+ const requirement=(name,value)=>metric(name,value);
+ highestCard.innerHTML=`<div class="result"><div class="small">Highest grade still possible</div><div class="big">${highest}</div>${requirement('Minimum course engagement points',highest==='F'?'D minimum not met':g.min)}${requirement('Additional points needed',highest==='F'?'Not applicable':needed)}${requirement('Civic Self-Portrait requirement',highest==='F'?'No D-level minimum met':g.self.replaceAll(' / ',' or '))}${requirement('Group Presentation requirement',highest==='F'?'No D-level minimum met':idx<=4?'Satisfactory':'No Satisfactory minimum')}${requirement('Group Report requirement',highest==='F'?'No D-level minimum met':g.report.replaceAll(' / ',' or '))}${requirement('Group Member Review requirement',highest==='F'?'No D-level minimum met':idx<=4?'Satisfactory':'No Satisfactory minimum')}<div class="subhead">Points still available</div>${metric('Exit tickets',eMax)}${metric('Reflections',rMax)}${metric('Check-in reports',cMax)}${metric('Total remaining',remaining)}<p class="small muted">This projection assumes maximum points on remaining assignments and the best possible ratings for work marked Not Graded Yet. Higher ratings satisfy lower requirements.</p></div>`;
+ tbody.replaceChildren();grades.forEach((item,i)=>{const row=document.createElement('tr');row.className=i===idx?'highest-row':i>idx?'attainable-row':'impossible-row';for(const value of [item.grade,item.range,item.self,item.presentation,item.report,item.review]){const cell=document.createElement('td');cell.textContent=value;row.appendChild(cell);}tbody.appendChild(row);});
 }
-
-if(current==="Not Graded Yet"){
-return true;
-}
-
-return accepted.includes(current);
-
-}
-
-function recalc(){
-
-const points =
-Number(document.getElementById("points").value);
-
-const exitTickets =
-Number(document.getElementById("exitTickets").value);
-
-const reflections =
-Number(document.getElementById("reflections").value);
-
-const checkins =
-Number(document.getElementById("checkins").value);
-
-const selfPortrait =
-document.getElementById("selfPortrait").value;
-
-const presentation =
-document.getElementById("presentation").value;
-
-const groupReport =
-document.getElementById("groupReport").value;
-
-const memberReview =
-document.getElementById("memberReview").value;
-
-const remainingExitPoints =
-Math.max(0,(21-exitTickets))*4;
-
-const remainingReflectionPoints =
-Math.max(0,(3-reflections))*4;
-
-const remainingCheckinPoints =
-Math.max(0,(4-checkins))*4;
-
-const remainingTotal =
-remainingExitPoints +
-remainingReflectionPoints +
-remainingCheckinPoints;
-
-document.getElementById("remainingPointsCard").innerHTML = `
-<strong>Remaining Opportunities</strong><br><br>
-
-Exit Tickets Remaining:
-${Math.max(0,21-exitTickets)}
- (${remainingExitPoints} possible points)<br><br>
-
-Reflections Remaining:
-${Math.max(0,3-reflections)}
- (${remainingReflectionPoints} possible points)<br><br>
-
-Check-In Reports Remaining:
-${Math.max(0,4-checkins)}
- (${remainingCheckinPoints} possible points)<br><br>
-
-<strong>Total Remaining Possible Points:
-${remainingTotal}</strong>
-`;
-
-let highest="F";
-
-for(const g of grades){
-
-const enoughPotential =
-(points + remainingTotal) >= g.points;
-
-const selfOK =
-ratingPossible(g.self,selfPortrait);
-
-const presentationOK =
-ratingPossible(g.presentation,presentation);
-
-const reportOK =
-ratingPossible(g.report,groupReport);
-
-const reviewOK =
-ratingPossible(g.review,memberReview);
-
-if(
-enoughPotential &&
-selfOK &&
-presentationOK &&
-reportOK &&
-reviewOK
-){
-highest = g.grade;
-break;
-}
-}
-
-const highestObj =
-grades.find(g=>g.grade===highest);
-
-const additionalNeeded =
-Math.max(
-0,
-highestObj.points - points
-);
-
-document.getElementById("highestGradeCard").innerHTML = `
-<div class="result-box">
-
-<h3>${highest}</h3>
-
-<strong>Minimum Course Engagement Points Required:</strong>
-${highestObj.points}<br><br>
-
-<strong>Additional Points Needed:</strong>
-${additionalNeeded}<br><br>
-
-<strong>Civic Self-Portrait Requirement:</strong>
-${highestObj.self.join(" or ")}<br><br>
-
-<strong>Group Presentation Requirement:</strong>
-${highestObj.presentation.join(" or ")}<br><br>
-
-<strong>Group Report Requirement:</strong>
-${highestObj.report.join(" or ")}<br><br>
-
-<strong>Group Member Review Requirement:</strong>
-${highestObj.review.join(" or ")}<br><br>
-
-<strong>Remaining Opportunities</strong><br>
-
-Exit Tickets:
-${remainingExitPoints} possible points<br>
-
-Reflections:
-${remainingReflectionPoints} possible points<br>
-
-Check-In Reports:
-${remainingCheckinPoints} possible points<br><br>
-
-<strong>Total Remaining Possible:
-${remainingTotal}</strong>
-
-</div>
-`;
-
-const tbody =
-document.getElementById("gradeTableBody");
-
-tbody.innerHTML="";
-
-const gradeOrder = [
-"A",
-"A-",
-"B+",
-"B",
-"B-",
-"C+",
-"C",
-"C-",
-"D+",
-"D",
-"F"
-];
-
-const highestIndex =
-gradeOrder.indexOf(highest);
-
-for(const g of grades){
-
-const row =
-document.createElement("tr");
-
-const currentIndex =
-gradeOrder.indexOf(g.grade);
-
-if(currentIndex === highestIndex){
-row.classList.add("highest-row");
-}
-else if(currentIndex > highestIndex){
-row.classList.add("attainable-row");
-}
-else{
-row.classList.add("impossible-row");
-}
-
-row.innerHTML = `
-<td>${g.grade}</td>
-<td>${g.grade==="F" ? "<46" : g.points + "+"}</td>
-<td>${g.self.join(" / ")}</td>
-<td>${g.presentation.join(" / ")}</td>
-<td>${g.report.join(" / ")}</td>
-<td>${g.review.join(" / ")}</td>
-`;
-
-tbody.appendChild(row);
-
-}
-
-}
-
-document
-.querySelectorAll("input,select")
-.forEach(el=>{
-
-el.addEventListener("input",recalc);
-el.addEventListener("change",recalc);
-
-});
-
-recalc();
-
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update);});update();
 </script>
-
-</body>
-</html>
+</body></html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEN 390 Grade Calculator</title>
+<style>
+:root{--dark:#004D40;--teal:#40B0A6;--bg:#edf3f2;--ink:#172b29;--line:#c9d8d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:18px 12px 40px}h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 14px}h2{font-size:1.25rem;margin:0 0 14px}.notice{background:#fff7dc;border-left:5px solid #a97800;padding:13px 16px;border-radius:8px;margin-bottom:18px}.grid{display:grid;gap:16px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #002b2512;min-width:0}.field{margin:0 0 15px}label{display:block;font-weight:650;margin-bottom:5px}input,select{width:100%;min-height:45px;padding:9px 11px;font:inherit;color:inherit;background:#fff;border:1px solid #8ca8a2;border-radius:8px}input:focus-visible,select:focus-visible{outline:3px solid #168b7b;outline-offset:2px}.help{font-size:.88rem;color:#415c57;margin:7px 0}.error{background:#fff0ee;color:#8c2319;border-radius:8px;padding:10px;margin-top:10px}.result{background:#eff7f5;padding:15px;border-radius:10px}.big{font-size:2.8rem;font-weight:800;color:var(--dark);line-height:1.1;margin:5px 0 12px}.metric{display:flex;justify-content:space-between;align-items:start;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}.metric span{flex:1}.metric strong{text-align:right;max-width:58%}.subhead{font-weight:750;margin:17px 0 6px}.small{font-size:.9rem}.legend{display:grid;gap:8px;margin-bottom:14px}.legend-item{padding:8px 10px;border-radius:6px}.legend-highest{background:#004D40;color:white;font-weight:700}.legend-attainable{background:#40B0A6;color:#071e1b;font-style:italic}.legend-impossible{text-decoration:line-through;border:1px solid var(--line)}.table-scroll{overflow-x:auto;border-radius:8px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:870px;font-size:.88rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}th{background:#e6efed;color:#173c35}tr:last-child td{border-bottom:0}.highest-row td{background:#004D40;color:white;font-weight:700}.attainable-row td{background:#40B0A6;color:#000;font-style:italic}.impossible-row td{text-decoration:line-through}.muted{color:#49615d}.full{grid-column:1/-1}@media(min-width:760px){main{padding:28px 22px 48px}.grid{grid-template-columns:1fr 1fr}.card{padding:22px}}
+</style>
+</head>
+<body><main>
+<h1>GEN 390 Grade Calculator</h1>
+<div class="notice"><strong>This calculator is intended for reference only. Official course grades are determined by the instructor in accordance with the course syllabus.</strong></div>
+<div class="grid">
+<section class="card"><h2>Course Engagement Points</h2>
+<div class="field"><label for="points">Total course engagement points earned</label><input id="points" type="number" min="0" max="112" step="any" value="0" inputmode="decimal"></div>
+<div class="field"><label for="exitTickets">Exit tickets graded (0–21)</label><input id="exitTickets" type="number" min="0" max="21" step="1" value="0" inputmode="numeric"></div>
+<div class="field"><label for="reflections">Reflections graded (0–3)</label><input id="reflections" type="number" min="0" max="3" step="1" value="0" inputmode="numeric"></div>
+<div class="field"><label for="checkins">Check-in reports graded (0–4)</label><input id="checkins" type="number" min="0" max="4" step="1" value="0" inputmode="numeric"></div>
+<p class="help">Enter points earned from graded work and the number of assignments graded. Change inputs to explore hypothetical outcomes.</p>
+<div id="remainingPointsCard" class="result" aria-live="polite"></div><div id="validation" class="error" role="alert" hidden></div>
+</section>
+<section class="card"><h2>Civic Self-Portrait</h2>
+<div class="field"><label for="selfPortrait">Civic Self-Portrait rating</label><select id="selfPortrait"><option>Not Graded Yet</option><option>Excellent</option><option>Proficient</option><option>Developing</option><option>Needs Improvement</option></select></div>
+<p class="help">“Not Graded Yet” assumes Excellent remains possible. Select another rating to explore a hypothetical outcome.</p>
+</section>
+<section class="card"><h2>Bryant Civic Engagement Project</h2>
+<div class="field"><label for="presentation">Group Presentation</label><select id="presentation"><option>Not Graded Yet</option><option>Satisfactory</option><option>Unsatisfactory</option></select></div>
+<div class="field"><label for="groupReport">Group Report</label><select id="groupReport"><option>Not Graded Yet</option><option>Excellent</option><option>Proficient</option><option>Developing</option><option>Needs Improvement</option></select></div>
+<div class="field"><label for="memberReview">Group Member Review</label><select id="memberReview"><option>Not Graded Yet</option><option>Satisfactory</option><option>Unsatisfactory</option></select></div>
+<p class="help">“Not Graded Yet” assumes Excellent or Satisfactory remains possible. Completed ratings are treated as fixed unless you change them to test a hypothetical scenario.</p>
+</section>
+<section class="card"><h2>Highest Grade Still Possible</h2><div id="highestGradeCard" aria-live="polite"></div></section>
+<section class="card full"><h2>Assignment Bundle Visualization</h2>
+<p class="small"><strong>Important:</strong> This table visualizes possible grade outcomes, not grades currently earned. Once the highest possible grade is determined, every lower grade is labeled attainable; only grades above it are labeled impossible. Lower rows are planning possibilities, not guarantees of an exact final outcome.</p>
+<div class="legend" aria-label="Table color key"><div class="legend-item legend-highest">Highest grade still possible: dark green (#004D40), bold white text</div><div class="legend-item legend-attainable">Lower grades still attainable: teal (#40B0A6), italic black text</div><div class="legend-item legend-impossible">Grades no longer attainable: strikethrough</div></div>
+<div class="table-scroll" role="region" aria-label="Scrollable assignment bundle table" tabindex="0"><table><thead><tr><th scope="col">Grade</th><th scope="col">Course Engagement Points</th><th scope="col">Civic Self-Portrait</th><th scope="col">Group Presentation</th><th scope="col">Group Report</th><th scope="col">Group Member Review</th></tr></thead><tbody id="gradeTableBody"></tbody></table></div>
+</section>
+</div></main>
+<script>
+'use strict';
+const grades=[
+ {grade:'A',min:93,range:'93–112',self:'Excellent',presentation:'Satisfactory',report:'Excellent',review:'Satisfactory'},
+ {grade:'A-',min:83,range:'83–<93',self:'Excellent / Proficient',presentation:'Satisfactory',report:'Excellent / Proficient',review:'Satisfactory'},
+ {grade:'B+',min:80,range:'80–<83',self:'Excellent / Proficient',presentation:'Satisfactory',report:'Excellent / Proficient',review:'Satisfactory'},
+ {grade:'B',min:77,range:'77–<80',self:'Proficient',presentation:'Satisfactory',report:'Proficient',review:'Satisfactory'},
+ {grade:'B-',min:75,range:'75–<77',self:'Proficient / Developing',presentation:'Satisfactory',report:'Proficient / Developing',review:'Satisfactory'},
+ {grade:'C+',min:70,range:'70–<75',self:'Proficient / Developing',presentation:'Unsatisfactory',report:'Proficient / Developing',review:'Unsatisfactory'},
+ {grade:'C',min:65,range:'65–<70',self:'Developing',presentation:'Unsatisfactory',report:'Developing',review:'Unsatisfactory'},
+ {grade:'C-',min:61,range:'61–<65',self:'Developing / Needs Improvement',presentation:'Unsatisfactory',report:'Developing',review:'Unsatisfactory'},
+ {grade:'D+',min:51,range:'51–<61',self:'Developing / Needs Improvement',presentation:'Unsatisfactory',report:'Developing / Needs Improvement',review:'Unsatisfactory'},
+ {grade:'D',min:46,range:'46–<51',self:'Needs Improvement',presentation:'Unsatisfactory',report:'Needs Improvement',review:'Unsatisfactory'},
+ {grade:'F',min:0,range:'<46',self:'Failed',presentation:'Failed',report:'Failed',review:'Failed'}
+];
+const gradeOrder=grades.map(g=>g.grade);
+const epdnSelf={'Not Graded Yet':'A','Excellent':'A','Proficient':'A-','Developing':'B-','Needs Improvement':'C-'};
+const epdnReport={'Not Graded Yet':'A','Excellent':'A','Proficient':'A-','Developing':'B-','Needs Improvement':'D+'};
+const su={'Not Graded Yet':'A','Satisfactory':'A','Unsatisfactory':'C+'};
+function metric(label,value){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;}
+function readNumber(id,max,integer){const el=document.getElementById(id),raw=el.value.trim();if(raw==='')throw Error('Please complete all four course engagement fields.');const n=Number(raw);if(!Number.isFinite(n)||n<0||n>max||(integer&&!Number.isInteger(n)))throw Error(`${el.labels[0].textContent} must be ${integer?'a whole number':'a number'} between 0 and ${max}.`);return n;}
+function pointsCeiling(n){return grades.find(g=>n>=g.min).grade;}
+function lowerCeiling(...caps){return caps.reduce((lowest,g)=>gradeOrder.indexOf(g)>gradeOrder.indexOf(lowest)?g:lowest,'A');}
+function update(){
+ const error=document.getElementById('validation'),highestCard=document.getElementById('highestGradeCard'),remainingCard=document.getElementById('remainingPointsCard'),tbody=document.getElementById('gradeTableBody');
+ let points,e,r,c;
+ try{
+  points=readNumber('points',112,false);e=readNumber('exitTickets',21,true);r=readNumber('reflections',3,true);c=readNumber('checkins',4,true);
+  const gradedMax=4*(e+r+c);
+  if(points>gradedMax+1e-9)throw Error(`Earned points (${points}) cannot exceed ${gradedMax}, the maximum from assignments marked graded. Check your counts or points.`);
+  error.hidden=true;error.textContent='';
+ }catch(ex){error.textContent=ex.message;error.hidden=false;highestCard.innerHTML='<p>Please correct the course engagement inputs to calculate a grade.</p>';remainingCard.textContent='Remaining opportunities will appear when inputs are valid.';tbody.replaceChildren();return;}
+ const eLeft=21-e,rLeft=3-r,cLeft=4-c,eMax=eLeft*4,rMax=rLeft*4,cMax=cLeft*4,remaining=eMax+rMax+cMax,maxFinal=points+remaining;
+ remainingCard.innerHTML='<strong>Remaining opportunities</strong>'+metric(`Exit tickets: ${eLeft} remaining`,`${eMax} points`)+metric(`Reflections: ${rLeft} remaining`,`${rMax} points`)+metric(`Check-in reports: ${cLeft} remaining`,`${cMax} points`)+metric('Total remaining possible',`${remaining} points`)+metric('Maximum possible final points',`${maxFinal} points`);
+ const self=document.getElementById('selfPortrait').value,presentation=document.getElementById('presentation').value,report=document.getElementById('groupReport').value,review=document.getElementById('memberReview').value;
+ const projectCeiling=lowerCeiling(su[presentation],epdnReport[report],su[review]);
+ const highest=lowerCeiling(pointsCeiling(maxFinal),epdnSelf[self],projectCeiling);
+ const idx=gradeOrder.indexOf(highest),g=grades[idx],needed=Math.max(0,g.min-points);
+ const requirement=(name,value)=>metric(name,value);
+ highestCard.innerHTML=`<div class="result"><div class="small">Highest grade still possible</div><div class="big">${highest}</div>${requirement('Minimum course engagement points',highest==='F'?'D minimum not met':g.min)}${requirement('Additional points needed',highest==='F'?'Not applicable':needed)}${requirement('Civic Self-Portrait requirement',highest==='F'?'No D-level minimum met':g.self.replaceAll(' / ',' or '))}${requirement('Group Presentation requirement',highest==='F'?'No D-level minimum met':idx<=4?'Satisfactory':'No Satisfactory minimum')}${requirement('Group Report requirement',highest==='F'?'No D-level minimum met':g.report.replaceAll(' / ',' or '))}${requirement('Group Member Review requirement',highest==='F'?'No D-level minimum met':idx<=4?'Satisfactory':'No Satisfactory minimum')}<div class="subhead">Points still available</div>${metric('Exit tickets',eMax)}${metric('Reflections',rMax)}${metric('Check-in reports',cMax)}${metric('Total remaining',remaining)}<p class="small muted">This projection assumes maximum points on remaining assignments and the best possible ratings for work marked Not Graded Yet. Higher ratings satisfy lower requirements.</p></div>`;
+ tbody.replaceChildren();grades.forEach((item,i)=>{const row=document.createElement('tr');row.className=i===idx?'highest-row':i>idx?'attainable-row':'impossible-row';for(const value of [item.grade,item.range,item.self,item.presentation,item.report,item.review]){const cell=document.createElement('td');cell.textContent=value;row.appendChild(cell);}tbody.appendChild(row);});
+}
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update);});update();
+</script>
+</body></html>
